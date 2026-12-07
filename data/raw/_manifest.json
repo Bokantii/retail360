@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "generator_version": "0.1.0",
+  "date_range": [
+    "2025-01-01",
+    "2026-06-30"
+  ],
+  "files": {
+    "stores.csv": {
+      "rows": 4,
+      "sha256": "d37dcd32d2942a144ec88bfc89143561ec2472ffc2cd8222a2ceafa0099f24d5"
+    },
+    "products.csv": {
+      "rows": 100,
+      "sha256": "f06080d22d80bc9b66d08c8d44c077f6869e5bddf937305372050fa5f508c0b2"
+    },
+    "web_customers.csv": {
+      "rows": 505,
+      "sha256": "a255acc18a75b63076a6126a087e13694410d5e65ad209c93b9e5df74e8fdd66"
+    },
+    "web_orders.csv": {
+      "rows": 2000,
+      "sha256": "8695faa2b5bcb4ffcc19614800bff42cc7edb984080c812af924d57bd670bdf0"
+    },
+    "web_order_items.csv": {
+      "rows": 3316,
+      "sha256": "51076d8989b5ca74d6ab3f112cca5989ab006075feacfeb7a797a5ab8b69b06d"
+    }
+  }
+}
