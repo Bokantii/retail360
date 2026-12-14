@@ -1,0 +1,75 @@
+erDiagram
+    WEB_CUSTOMER     ||--o{ WEB_ORDER        : "places (0..n, guests have none)"
+    WEB_ORDER        ||--|{ WEB_ORDER_ITEM   : "has 1..n lines"
+    PRODUCT          ||--o{ WEB_ORDER_ITEM   : "sold as"
+    POS_CUSTOMER     ||--o{ POS_RECEIPT      : "pays (0..n)"
+    STORE            ||--o{ POS_RECEIPT      : "issues"
+    POS_RECEIPT      ||--|{ POS_RECEIPT_ITEM : "has 1..n lines"
+    PRODUCT          ||--o{ POS_RECEIPT_ITEM : "sold as"
+    WEB_ORDER_ITEM   ||--o{ RETURN_LINE      : "returned in 0..n events"
+    POS_RECEIPT_ITEM ||--o{ RETURN_LINE      : "returned in 0..n events"
+    STORE            ||--o{ RETURN_LINE      : "processes"
+
+    WEB_CUSTOMER {
+        text web_customer_id PK
+        text loyalty_id "optional, links to POS"
+        text email
+        text segment
+    }
+    POS_CUSTOMER {
+        text pos_customer_id PK
+        text loyalty_id "optional, links to web"
+        text email
+    }
+    WEB_ORDER {
+        text web_order_id PK
+        text web_customer_id FK "blank for guests"
+        text placed_at "ISO 8601 with offset"
+        text status
+    }
+    WEB_ORDER_ITEM {
+        text web_order_id PK, FK
+        int line_number PK
+        text sku FK
+        int quantity
+        numeric unit_price
+        numeric line_discount
+    }
+    POS_RECEIPT {
+        text store_code PK, FK
+        text terminal_id PK
+        text receipt_number PK "unique only per store and terminal"
+        text pos_customer_id FK
+        text sold_at_local "wall time, optional offset"
+        text status
+    }
+    POS_RECEIPT_ITEM {
+        text store_code PK, FK
+        text terminal_id PK, FK
+        text receipt_number PK, FK
+        int line_number PK
+        text sku FK
+        int quantity
+        numeric unit_price
+    }
+    PRODUCT {
+        text sku PK
+        text category
+        numeric unit_price
+        numeric unit_cost
+    }
+    STORE {
+        text store_code PK
+        text city
+        text iana_zone
+    }
+    RETURN_LINE {
+        text return_id PK
+        int return_line PK
+        text original_order_or_receipt FK
+        int original_line_number FK
+        text processing_store_code FK
+        text processed_at
+        int quantity
+        numeric refund_amount
+    }

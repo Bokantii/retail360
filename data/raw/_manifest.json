@@ -1,6 +1,6 @@
 {
   "seed": 42,
-  "generator_version": "0.1.0",
+  "generator_version": "1.0.0",
   "date_range": [
     "2025-01-01",
     "2026-06-30"
@@ -12,19 +12,35 @@
     },
     "products.csv": {
       "rows": 100,
-      "sha256": "f06080d22d80bc9b66d08c8d44c077f6869e5bddf937305372050fa5f508c0b2"
+      "sha256": "30e720ff175d67c17f6b10ca57d80dbc7e4870b097ef7cfbe85a690d07341470"
     },
     "web_customers.csv": {
       "rows": 505,
-      "sha256": "a255acc18a75b63076a6126a087e13694410d5e65ad209c93b9e5df74e8fdd66"
+      "sha256": "e13e42dff61d3b10c72d8e32c0427339bee2e1447c3f538152e5f65b3a49f3d1"
     },
     "web_orders.csv": {
       "rows": 2000,
-      "sha256": "8695faa2b5bcb4ffcc19614800bff42cc7edb984080c812af924d57bd670bdf0"
+      "sha256": "2414ce4227b945d7fbf0825c0aea403ae4d5ed593613092d035bcae6f21b0fac"
     },
     "web_order_items.csv": {
-      "rows": 3316,
-      "sha256": "51076d8989b5ca74d6ab3f112cca5989ab006075feacfeb7a797a5ab8b69b06d"
+      "rows": 3409,
+      "sha256": "8871364109d4cf5d57f90eff154e8fc386ec16e6bc9895c0caa2ec85758d6f85"
+    },
+    "pos_customers.csv": {
+      "rows": 300,
+      "sha256": "226e98248d8eb698863a5d39856c58b92416889676ca8f4fa37fdcba0dc3bd6a"
+    },
+    "pos_receipts.csv": {
+      "rows": 2500,
+      "sha256": "3ad186a8e82b1acd767f1be4195b187d6f92351c44583e696da50de0e7709813"
+    },
+    "pos_receipt_items.csv": {
+      "rows": 3745,
+      "sha256": "2777c7e144e1b2b5e9ba6d40be654ef958eb7406c84ec602e70a9103102c9f6e"
+    },
+    "returns.csv": {
+      "rows": 416,
+      "sha256": "ae07a9191bddab407e30b9c850601b3c9446040e76f9d338c4a4a87f84a598d2"
     }
   }
 }

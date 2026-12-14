@@ -1,0 +1,146 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1240' height='734' viewBox='0 0 1240 734' xmlns:c2pa="http://c2pa.org/manifest">
+<rect width='100%' height='100%' fill='#ffffff'/>
+<text x='620.0' y='32' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='20' font-weight='bold' fill='#1b1b1b'>Retail360 star schema</text>
+<text x='620.0' y='54' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#5f6b76'>One-to-many, single-direction relationships · sales dated by sale date, refunds by return date</text>
+<rect x='455.0' y='70' width='330' height='112' rx='6' fill='#ffffff' stroke='#3d6b8f' stroke-width='2'/>
+<rect x='455.0' y='70' width='330' height='34' rx='6' fill='#3d6b8f'/>
+<rect x='455.0' y='98' width='330' height='6' fill='#3d6b8f'/>
+<text x='465.0' y='92' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='bold' fill='#ffffff'>DIM_DATE</text>
+<text x='465.0' y='121' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#1b1b1b'>date_key</text>
+<text x='626.6' y='121' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#b8860b'>PK</text>
+<text x='653.0' y='121' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>YYYYMMDD</text>
+<rect x='457.0' y='130' width='326' height='26' fill='#f2f6fa'/>
+<text x='465.0' y='147' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>calendar_date</text>
+<text x='465.0' y='173' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>year_month</text>
+<rect x='455.0' y='204' width='330' height='112' rx='6' fill='#ffffff' stroke='#3d6b8f' stroke-width='2'/>
+<rect x='455.0' y='204' width='330' height='34' rx='6' fill='#3d6b8f'/>
+<rect x='455.0' y='232' width='330' height='6' fill='#3d6b8f'/>
+<text x='465.0' y='226' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='bold' fill='#ffffff'>DIM_CUSTOMER</text>
+<text x='465.0' y='255' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#1b1b1b'>customer_key</text>
+<text x='626.6' y='255' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#b8860b'>PK</text>
+<text x='653.0' y='255' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>-1 Unknown</text>
+<rect x='457.0' y='264' width='326' height='26' fill='#f2f6fa'/>
+<text x='465.0' y='281' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>canonical_customer_id</text>
+<text x='653.0' y='281' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>no names/emails</text>
+<text x='465.0' y='307' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>segment / shopper_type</text>
+<rect x='455.0' y='338' width='330' height='112' rx='6' fill='#ffffff' stroke='#3d6b8f' stroke-width='2'/>
+<rect x='455.0' y='338' width='330' height='34' rx='6' fill='#3d6b8f'/>
+<rect x='455.0' y='366' width='330' height='6' fill='#3d6b8f'/>
+<text x='465.0' y='360' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='bold' fill='#ffffff'>DIM_PRODUCT</text>
+<text x='465.0' y='389' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#1b1b1b'>product_key</text>
+<text x='626.6' y='389' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#b8860b'>PK</text>
+<rect x='457.0' y='398' width='326' height='26' fill='#f2f6fa'/>
+<text x='465.0' y='415' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>sku</text>
+<text x='465.0' y='441' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>category / brand</text>
+<rect x='455.0' y='472' width='330' height='112' rx='6' fill='#ffffff' stroke='#3d6b8f' stroke-width='2'/>
+<rect x='455.0' y='472' width='330' height='34' rx='6' fill='#3d6b8f'/>
+<rect x='455.0' y='500' width='330' height='6' fill='#3d6b8f'/>
+<text x='465.0' y='494' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='bold' fill='#ffffff'>DIM_STORE</text>
+<text x='465.0' y='523' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#1b1b1b'>store_key</text>
+<text x='626.6' y='523' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#b8860b'>PK</text>
+<rect x='457.0' y='532' width='326' height='26' fill='#f2f6fa'/>
+<text x='465.0' y='549' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>store_code</text>
+<text x='653.0' y='549' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>incl. ONLINE</text>
+<text x='465.0' y='575' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>iana_zone</text>
+<rect x='455.0' y='606' width='330' height='86' rx='6' fill='#ffffff' stroke='#3d6b8f' stroke-width='2'/>
+<rect x='455.0' y='606' width='330' height='34' rx='6' fill='#3d6b8f'/>
+<rect x='455.0' y='634' width='330' height='6' fill='#3d6b8f'/>
+<text x='465.0' y='628' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='bold' fill='#ffffff'>DIM_CHANNEL</text>
+<text x='465.0' y='657' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#1b1b1b'>channel_key</text>
+<text x='626.6' y='657' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#b8860b'>PK</text>
+<rect x='457.0' y='666' width='326' height='26' fill='#f2f6fa'/>
+<text x='465.0' y='683' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>channel_name</text>
+<text x='653.0' y='683' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>Online / In-store</text>
+<rect x='30' y='120' width='360' height='346' rx='6' fill='#ffffff' stroke='#1f3a5f' stroke-width='2'/>
+<rect x='30' y='120' width='360' height='34' rx='6' fill='#1f3a5f'/>
+<rect x='30' y='148' width='360' height='6' fill='#1f3a5f'/>
+<text x='40' y='142' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='bold' fill='#ffffff'>FACT_SALES  <tspan font-weight='normal' font-size='12'>(one row per order line)</tspan></text>
+<text x='40' y='171' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#1b1b1b'>sales_line_key</text>
+<text x='217.20000000000002' y='171' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#b8860b'>PK</text>
+<rect x='32' y='180' width='356' height='26' fill='#f2f6fa'/>
+<text x='40' y='197' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>order_id</text>
+<text x='246.0' y='197' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>count DISTINCT = orders</text>
+<text x='40' y='223' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>date_key</text>
+<text x='217.20000000000002' y='223' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#2e7d32'>FK</text>
+<text x='246.0' y='223' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>sale date</text>
+<rect x='32' y='232' width='356' height='26' fill='#f2f6fa'/>
+<text x='40' y='249' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>customer_key</text>
+<text x='217.20000000000002' y='249' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#2e7d32'>FK</text>
+<text x='246.0' y='249' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>-1 = guest</text>
+<text x='40' y='275' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>product_key</text>
+<text x='217.20000000000002' y='275' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#2e7d32'>FK</text>
+<rect x='32' y='284' width='356' height='26' fill='#f2f6fa'/>
+<text x='40' y='301' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>store_key</text>
+<text x='217.20000000000002' y='301' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#2e7d32'>FK</text>
+<text x='40' y='327' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>channel_key</text>
+<text x='217.20000000000002' y='327' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#2e7d32'>FK</text>
+<rect x='32' y='336' width='356' height='26' fill='#f2f6fa'/>
+<text x='40' y='353' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>units</text>
+<text x='40' y='379' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>gross_amount</text>
+<rect x='32' y='388' width='356' height='26' fill='#f2f6fa'/>
+<text x='40' y='405' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>discount_amount</text>
+<text x='40' y='431' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>net_sales_amount</text>
+<text x='246.0' y='431' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>merchandise sales</text>
+<rect x='32' y='440' width='356' height='26' fill='#f2f6fa'/>
+<text x='40' y='457' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>cogs_amount</text>
+<rect x='850' y='140' width='360' height='294' rx='6' fill='#ffffff' stroke='#1f3a5f' stroke-width='2'/>
+<rect x='850' y='140' width='360' height='34' rx='6' fill='#1f3a5f'/>
+<rect x='850' y='168' width='360' height='6' fill='#1f3a5f'/>
+<text x='860' y='162' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='bold' fill='#ffffff'>FACT_RETURNS  <tspan font-weight='normal' font-size='12'>(one row per return event)</tspan></text>
+<text x='860' y='191' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#1b1b1b'>return_line_key</text>
+<text x='1037.2' y='191' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#b8860b'>PK</text>
+<rect x='852' y='200' width='356' height='26' fill='#f2f6fa'/>
+<text x='860' y='217' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>original_order_id</text>
+<text x='860' y='243' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>return_date_key</text>
+<text x='1037.2' y='243' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#2e7d32'>FK</text>
+<text x='1066.0' y='243' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>return date</text>
+<rect x='852' y='252' width='356' height='26' fill='#f2f6fa'/>
+<text x='860' y='269' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>customer_key</text>
+<text x='1037.2' y='269' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#2e7d32'>FK</text>
+<text x='1066.0' y='269' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>of original sale</text>
+<text x='860' y='295' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>product_key</text>
+<text x='1037.2' y='295' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#2e7d32'>FK</text>
+<rect x='852' y='304' width='356' height='26' fill='#f2f6fa'/>
+<text x='860' y='321' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>store_key</text>
+<text x='1037.2' y='321' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#2e7d32'>FK</text>
+<text x='1066.0' y='321' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>store it was sold in</text>
+<text x='860' y='347' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>channel_key</text>
+<text x='1037.2' y='347' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#2e7d32'>FK</text>
+<rect x='852' y='356' width='356' height='26' fill='#f2f6fa'/>
+<text x='860' y='373' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>processing_store_key</text>
+<text x='1066.0' y='373' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>where it came back</text>
+<text x='860' y='399' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>returned_units</text>
+<rect x='852' y='408' width='356' height='26' fill='#f2f6fa'/>
+<text x='860' y='425' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1b1b1b'>refund_amount</text>
+<path d='M390,219.0 L412,219.0 C422.5,219.0 422.5,117.0 433.0,117.0 L455.0,117.0' fill='none' stroke='#7a8a99' stroke-width='1.6'/>
+<path d='M850,239.0 L828,239.0 C817.5,239.0 817.5,117.0 807.0,117.0 L785.0,117.0' fill='none' stroke='#7a8a99' stroke-width='1.6'/>
+<text x='441.0' y='113.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#3d6b8f' font-weight='bold'>1</text>
+<text x='791.0' y='113.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#3d6b8f' font-weight='bold'>1</text>
+<text x='395' y='215.0' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1f3a5f' font-weight='bold'>*</text>
+<text x='838' y='235.0' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1f3a5f' font-weight='bold'>*</text>
+<path d='M390,245.0 L412,245.0 C422.5,245.0 422.5,251.0 433.0,251.0 L455.0,251.0' fill='none' stroke='#7a8a99' stroke-width='1.6'/>
+<path d='M850,265.0 L828,265.0 C817.5,265.0 817.5,251.0 807.0,251.0 L785.0,251.0' fill='none' stroke='#7a8a99' stroke-width='1.6'/>
+<text x='441.0' y='247.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#3d6b8f' font-weight='bold'>1</text>
+<text x='791.0' y='247.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#3d6b8f' font-weight='bold'>1</text>
+<text x='395' y='241.0' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1f3a5f' font-weight='bold'>*</text>
+<text x='838' y='261.0' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1f3a5f' font-weight='bold'>*</text>
+<path d='M390,271.0 L412,271.0 C422.5,271.0 422.5,385.0 433.0,385.0 L455.0,385.0' fill='none' stroke='#7a8a99' stroke-width='1.6'/>
+<path d='M850,291.0 L828,291.0 C817.5,291.0 817.5,385.0 807.0,385.0 L785.0,385.0' fill='none' stroke='#7a8a99' stroke-width='1.6'/>
+<text x='441.0' y='381.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#3d6b8f' font-weight='bold'>1</text>
+<text x='791.0' y='381.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#3d6b8f' font-weight='bold'>1</text>
+<text x='395' y='267.0' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1f3a5f' font-weight='bold'>*</text>
+<text x='838' y='287.0' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1f3a5f' font-weight='bold'>*</text>
+<path d='M390,297.0 L412,297.0 C422.5,297.0 422.5,519.0 433.0,519.0 L455.0,519.0' fill='none' stroke='#7a8a99' stroke-width='1.6'/>
+<path d='M850,317.0 L828,317.0 C817.5,317.0 817.5,519.0 807.0,519.0 L785.0,519.0' fill='none' stroke='#7a8a99' stroke-width='1.6'/>
+<text x='441.0' y='515.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#3d6b8f' font-weight='bold'>1</text>
+<text x='791.0' y='515.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#3d6b8f' font-weight='bold'>1</text>
+<text x='395' y='293.0' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1f3a5f' font-weight='bold'>*</text>
+<text x='838' y='313.0' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1f3a5f' font-weight='bold'>*</text>
+<path d='M390,323.0 L412,323.0 C422.5,323.0 422.5,653.0 433.0,653.0 L455.0,653.0' fill='none' stroke='#7a8a99' stroke-width='1.6'/>
+<path d='M850,343.0 L828,343.0 C817.5,343.0 817.5,653.0 807.0,653.0 L785.0,653.0' fill='none' stroke='#7a8a99' stroke-width='1.6'/>
+<text x='441.0' y='649.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#3d6b8f' font-weight='bold'>1</text>
+<text x='791.0' y='649.0' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#3d6b8f' font-weight='bold'>1</text>
+<text x='395' y='319.0' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1f3a5f' font-weight='bold'>*</text>
+<text x='838' y='339.0' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#1f3a5f' font-weight='bold'>*</text>
+<text x='30' y='720' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#5f6b76'>PK primary key · FK foreign key · 1 = one side · * = many side · facts are not joined to each other</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3Nzg0NDlhZC0xN2M2LTQ4MzctYjNkYS04YzRjODc2NDdjODUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaN6PLtJucGiGhahXNEu9N9QAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4Yjg3NGMxYi03NWFmLTQ2ZjMtYTA0YS05YTg2MDJjODMzZTlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoLoE2qfxU06DYIOU8MxrXOQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggLJFS78tBDAHHv8eqz9nbI9Ty8hmmUtSQyvcysDziTRekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJUNBjgt80scefBMAKaQklQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHNGrfycWTcEMgOtmTkTmnslnhHlU5CNBdT3rYALMeubZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GULNZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc3ODQ0OWFkLTE3YzYtNDgzNy1iM2RhLThjNGM4NzY0N2M4NS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjE3ZTI4NzJiLWQ1OWYtNDZmNC1hYzk1LTRkNjM0YTA0Mjg4M3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAskVLvy0EMAce/x6rP2dsj1PLyGaZS1JDK9zKwPOJNF6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggDJeEMbsuIu+iZctnfQL3aTvaLY7nMUn1dfpetAVsJxiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggDBK1/EmXaiwUUpTlWpXd1ABr3goaA7rOt0Ar1y8uj+p0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHDlc5rEMBuEEVa50moClZl/OBjFL31Ii+t+F7m/pCY1RmyQ5b211VbCOELphaY/bA6z4APw1nqw/eVqLTbqBpo=</c2pa:manifest></metadata></svg>

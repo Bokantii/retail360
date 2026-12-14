@@ -1,0 +1,17 @@
+flowchart LR
+    G["generate_data.py<br/>seeded synthetic data<br/>+ answer key"] --> R
+    R["<b>raw</b> (bronze)<br/>9 tables, all text<br/>+ file and row number"] --> S
+    subgraph S["staging (silver)"]
+        direction TB
+        S1["typed · cleaned · deduplicated"]
+        S2["timezone policy: UTC instant<br/>+ local business date"]
+        S3["customer identity map<br/>loyalty ID, then email"]
+        S4["one outcome per raw row + reason"]
+        S1 --- S2 --- S3 --- S4
+    end
+    S --> A["<b>analytics</b> (gold)<br/>star schema<br/>2 facts + 5 dimensions"]
+    A --> V
+    subgraph V["verify and report"]
+        direction TB
+        T["61 tests<br/>stop on failure"] --> E["exports +<br/>KPI reference"] --> P["Power BI<br/>matches SQL to the cent"]
+    end
