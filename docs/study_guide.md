@@ -1,6 +1,6 @@
 # Study guide: own every line before the demo
 
-The goal: you can explain any file and make a change live while Aliyah watches.
+The goal: you can explain any file and make a change live while Aaliyah watches.
 Study in pipeline order. For each step: **read** the file, **run** it, **explain** it out loud in
 2 minutes without notes, then do the **drill**. Tick it off only when the drill works.
 
@@ -15,7 +15,7 @@ Course sections refer to your PostgreSQL course. Anki subdecks are `Retail360::�
 | Dec 21–27 (light) | Timezone policy and returns | 16, 25, 26 | 08 Time Zones |
 | Dec 28–Jan 3 (light) | Star schema, tests, KPI reference | 3, 8, 12, 28 (ROW_NUMBER, SUM OVER, NTILE) | 04, 05, 12 |
 | Jan 4–17 | Build Power BI (Parallels trial) and reconcile | Microsoft Learn: DAX basics | 10 Power BI, 11 KPIs |
-| Jan 18–24 | Rehearse the demo; record it; send it | — | 15 Tough Questions |
+| Jan 18–24 | Rehearse the demo; record it; send it | — | 15 Tough Questions, 16 Tools & Concepts |
 
 ## Step by step
 
@@ -86,9 +86,22 @@ Course sections refer to your PostgreSQL course. Anki subdecks are `Retail360::�
   how `kpi_reference` is used to check Power BI.
 - Drill: add one test of your own, e.g. "no fact_sales row has units <= 0" (observed count, expected 0).
 
-### 12. Insights (`sql/analysis/01_insights.sql`)
+### 12. Python profiling and SQL/Python consistency (`python/profile_and_reconcile.py`)
+- Explain: why profile before cleaning; the three groups of checks (raw cleaning counts, KPIs,
+  order-value statistics); why money is compared as `Decimal`, never float; the one-cent rounding
+  bug (Python `round()` = half to even, PostgreSQL = half up) and how it was fixed.
+- Drill: open `exports/profile_report.md`. Which raw column has the most missing values, and why is
+  that expected? Then change `ROUND_HALF_UP` to `ROUND_HALF_EVEN` in `cents()`, run
+  `python python/profile_and_reconcile.py`, watch the check fail, and restore it.
+
+### 13. Insights (`sql/analysis/01_insights.sql`, `sql/analytics/04_reporting_views.sql`)
 - Explain each query in one sentence, the business "so what", and the synthetic caveat.
 - Drill: change Q3 to the top 20% of clients (`ntile(5)`). What share do you get?
+- Drill: query `analytics.v_store_performance` and explain each column to a non-technical manager.
+
+### 14. Concepts to know (no code): `docs/decisions.md` §12–13
+- Explain: PostgreSQL vs MySQL, what dbt would add, warehouse vs lake vs lakehouse, and why each
+  tool was chosen.
 
 ## Ready check
 

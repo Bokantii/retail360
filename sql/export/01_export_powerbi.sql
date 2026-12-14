@@ -13,4 +13,5 @@
 \copy (SELECT return_line_key, original_order_id, return_date_key, original_sale_date_key, customer_key, product_key, store_key, channel_key, processing_store_key, processing_channel_key, returned_units, refund_amount FROM analytics.fact_returns ORDER BY return_line_key) TO 'exports/fact_returns.csv' WITH (FORMAT csv, HEADER true)
 \copy (SELECT * FROM audit.kpi_reference) TO 'exports/kpi_reference.csv' WITH (FORMAT csv, HEADER true)
 \copy (SELECT * FROM staging.quality_summary) TO 'exports/quality_summary.csv' WITH (FORMAT csv, HEADER true)
+\copy (SELECT * FROM audit.order_value_stats) TO 'exports/order_value_stats.csv' WITH (FORMAT csv, HEADER true)
 \copy (SELECT * FROM audit.test_results ORDER BY test_group, test_name) TO 'exports/test_results.csv' WITH (FORMAT csv, HEADER true)

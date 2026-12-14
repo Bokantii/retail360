@@ -28,5 +28,8 @@ for f in sql/analytics/*.sql; do run "$f"; done
 for f in sql/tests/*.sql;     do run "$f"; done
 run sql/export/01_export_powerbi.sql
 
+echo "-> profiling and SQL / Python consistency (python/profile_and_reconcile.py)"
+python python/profile_and_reconcile.py
+
 echo
-echo "Pipeline complete: all tests passed. Power BI files are in exports/."
+echo "Pipeline complete: all tests passed (SQL and Python). Power BI files and the profile report are in exports/."

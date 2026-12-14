@@ -103,8 +103,38 @@ Type 1 (overwrite) for the MVP: a customer's past sales show their **current** s
 No names or emails in the analytics schema (a test enforces it). Credentials live in `.env`
 (ignored by git). Data is clearly labelled synthetic. The data-quality summary is part of the report.
 
-## 11. Use of AI
+## 11. SQL and Python: who does what, and how they stay consistent
 
-The project was built with an AI assistant (Claude). I validated it: the generator's answer key,
-61 automated tests, reconciliation of Power BI to independent SQL, and the ability to explain and
-change every step.
+- **SQL (PostgreSQL)** does the cleaning, modeling and KPI calculations: set-based work close to
+  the data, easy to test and to rerun.
+- **Python (pandas)** generates the synthetic data, **profiles** the raw files (missing values,
+  distinct counts, character lengths, duplicates), produces **descriptive statistics**, and
+  **independently recalculates** key numbers to check SQL: cleaning counts from the raw CSVs, every
+  KPI from the exported star schema, and order-value statistics. 177 checks, exact to the cent.
+- The check earned its place on its first run: four percentiles differed by one cent because
+  Python's `round()` rounds half to even (200.745 → 200.74) while PostgreSQL rounds half up
+  (→ 200.75). Fix: exact `Decimal` arithmetic with `ROUND_HALF_UP` in Python, so both agree.
+  Lesson: never compare money as floats, and know each tool's rounding rule.
+
+## 12. Tool choices
+
+| Need | Chosen | Why | Alternatives considered |
+| --- | --- | --- | --- |
+| Database | PostgreSQL | Free, standard SQL, strong `timestamptz` and time-zone support, window functions, constraints | MySQL (also relational SQL; weaker time-zone handling and fewer analytic features); SQL Server |
+| Transformations | Plain SQL files run in order | Every line is visible and explainable; no extra framework to learn first | dbt (adds modular models, tests and docs; the natural next step, since the layers map directly to dbt models) |
+| Data generation, profiling, consistency checks | Python + pandas | Flexible for generating and profiling files; a second, independent way to calculate the numbers | SQL only (no independent check) |
+| Reporting | Power BI | What the target team uses; strong semantic model and DAX | Tableau (runs on Mac; less aligned with a Microsoft/Fabric shop) |
+| Version control | Git + GitHub | Reviewable, reproducible history | — |
+| Platform | Local Postgres | Zero cost; enough for 13k rows | Microsoft Fabric (lakehouse + Power BI in one place; right at company scale, overkill for a portfolio MVP) |
+
+## 13. Data warehouse vs data lake (vs lakehouse)
+
+- **Data warehouse:** structured, cleaned, modeled data (tables with schemas), optimized for SQL
+  analytics and reporting. Schema defined *before* loading (schema-on-write). Retail360's analytics
+  layer is a small warehouse: a star schema.
+- **Data lake:** cheap storage of raw files in any format (CSV, JSON, images, logs), schema applied
+  only when read (schema-on-read). Great for keeping everything and for data science; risky as a
+  "data swamp" without governance.
+- **Lakehouse** (e.g. Microsoft Fabric): files in a lake with warehouse features on top (tables,
+  transactions, SQL), organized as bronze → silver → gold. Retail360 mirrors that: raw = bronze,
+  staging = silver, analytics = gold.

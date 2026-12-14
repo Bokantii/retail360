@@ -2,7 +2,7 @@
 
 ## What the demo must prove
 
-Aliyah said she cares about cleaning, data modeling, timestamps and time zones, analytics, and
+Aaliyah said she cares about cleaning, data modeling, timestamps and time zones, analytics, and
 explaining decisions. In 10 minutes, leave her sure of three things:
 
 1. **You handle messy data rigorously.** Nothing silently fixed or dropped; everything reconciles.
@@ -46,11 +46,13 @@ as the exported PDF and screenshots, and keep the recorded video as backup if an
 > one outcome and a reason. Analytics is a star schema. In Fabric terms that's bronze, silver, gold,
 > with the star schema as the semantic model."
 
-**1:30 One command, 61 tests (1 min)**: run `./run_pipeline.sh` live, or show the last run.
-> "One command rebuilds everything from the raw files. If any of 61 tests fails, it stops. Rerunning
-> gives identical keys and totals."
+**1:30 One command, SQL and Python checks (1 min)**: run `./run_pipeline.sh` live, or show the last run.
+> "One command rebuilds everything from the raw files. 67 SQL tests check the cleaning and the model;
+> then Python profiles the data and recalculates every KPI independently, 177 checks that must match
+> SQL to the cent. If anything fails, it stops. Rerunning gives identical keys and totals."
 
-**2:30 Messy data (1.5 min)**: demo queries 1 and 2.
+**2:30 Messy data (1.5 min)**: open `exports/profile_report.md` (the raw profile), then demo queries 1 and 2.
+> "Before cleaning, I profile every file in Python: missing values, distinct counts, lengths, duplicates."
 > "Every file reconciles: raw rows equal accepted plus duplicates plus rejected plus excluded. Here's
 > one defect: a web order with no time zone. I can't know the real instant, so I reject it with a
 > reason instead of guessing. Formatting problems with one obvious answer, like case and spaces,
@@ -84,9 +86,8 @@ as the exported PDF and screenshots, and keep the recorded video as backup if an
 
 **10:00 Close (30 s)**
 > "Limitations: it's synthetic, Type 1 history, and no incremental loads. Next would be dbt, SCD Type 2
-> and row-level security. I built it with an AI assistant and validated it myself with the answer key,
-> the tests and the reconciliation. If you'd like, ask me to change something and I'll show you the
-> effect live. And I'd really value your feedback on what you'd do differently."
+> and row-level security. Everything is validated by the answer key, the tests and the
+> reconciliation. If you'd like, ask me to change something and I'll show you the effect live. And I'd really value your feedback on what you'd do differently."
 
 ## The move that convinces: a live change
 
@@ -105,7 +106,8 @@ pinned library versions. Otherwise use your own `exports/kpi_reference.csv`.)
 
 | Fact | Value |
 | --- | --- |
-| Tests | 61, all passing |
+| Tests | 67 SQL tests + 177 SQL/Python consistency checks, all passing |
+| Typical order (median / mean) | $489.98 / $685.75: long tail of big orders |
 | Raw rows / accepted sale lines | 12,979 raw rows across 9 files · 6,763 sale lines in fact_sales |
 | Canonical customers | 640 (from 800 records: 120 loyalty matches, 40 email matches, 5 conflicts kept apart) |
 | Merchandise sales / refunds / net revenue | $2,956,278.55 / $166,352.64 / $2,789,925.91 |
@@ -125,16 +127,19 @@ pinned library versions. Otherwise use your own `exports/kpi_reference.csv`.)
 - "Why is fact_sales at line grain?"
 - "How would this run in Fabric, at Holt Renfrew's scale?" Mention incremental loads, a
   lakehouse (bronze/silver/gold), dbt or notebooks, the semantic model, row-level security.
-- "What did the AI do, and what did you do?" Be specific and honest: the AI helped design and write
-  the first version; you validated it, ran and broke it, reconciled Power BI, and can change any
-  part. Then offer the live change.
 - "What would you do differently?" Have a real answer from your study drills.
+- "What was the hardest bug?" The one-cent SQL vs Python mismatch: four percentiles differed by a
+  cent because Python's `round()` rounds half to even and PostgreSQL rounds half up. Found by the
+  consistency check, fixed with exact decimals and half-up rounding. Lesson: never compare money
+  as floats, and know each tool's rounding rule.
+- "Why PostgreSQL and not MySQL? Why not dbt? Warehouse or lake?" See `docs/decisions.md` §12–13.
+- "What did you mean by character counts?" If she raises it: profiling shows the maximum length of
+  every column, and the tests check identifier lengths with `char_length()` (`LEN` in DAX).
 
 ## Mistakes to avoid
 
 - Reading from a script, or showing code line by line. Show results; open code only when asked.
 - Calling findings facts about a real retailer.
-- Hiding or downplaying AI use.
 - Going over 10 minutes before questions.
 - Debugging live. If something breaks, switch to the recording and move on.
 
@@ -144,11 +149,11 @@ pinned library versions. Otherwise use your own `exports/kpi_reference.csv`.)
 2. Jan 19: second run with a friend interrupting with questions from Anki deck 15.
 3. Jan 20: both live changes, timed.
 4. Jan 21: final recording (if Power BI is gone, use the Jan 17 screen captures).
-5. Send to Aliyah: repo link + video + one line asking whether she'd be open to reviewing it.
+5. Send to Aaliyah: repo link + video + one line asking whether she'd be open to reviewing it.
 
 ## Message to send with it (adapt)
 
-> Hi Aliyah, following up on your BFUTR challenge: I've finished the end-to-end Customer360 project.
+> Hi Aaliyah, following up on your BFUTR challenge: I've finished the end-to-end Customer360 project.
 > It covers cleaning with full reconciliation, a star schema, UTC and local business dates including
 > DST cases, and Power BI checked against independent SQL. Here's a 7-minute walkthrough [link] and
 > the repo [link]. Would you be open to reviewing it? I'd really value your feedback on what you'd

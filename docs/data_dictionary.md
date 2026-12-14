@@ -77,6 +77,22 @@ No names or emails: they stay in staging.
 | `row_outcomes` / `rejected_records` / `quality_summary` | Reconciliation and data-quality report |
 | `resolve_local_time()` | The timezone policy function |
 | `audit.test_results` / `audit.kpi_reference` | Test results; independent KPI numbers for Power BI |
+| `audit.order_value_stats` | Order-value descriptive statistics in SQL (checked against pandas) |
+
+## Business-friendly views (analytics schema)
+
+| View | One row per | Columns |
+| --- | --- | --- |
+| `v_monthly_performance` | month × channel | Month, Channel, Merchandise sales, Refunds, Net revenue, Orders, Average order value, Units sold |
+| `v_store_performance` | store | Store, City, Merchandise sales, Refunds, Net revenue, Refund rate (%), Orders, Average order value |
+| `v_client_segments` | shopper type | Shopper type, Clients, Average spend per client, Bought again within 90 days (%) |
+
+## Python outputs (exports/)
+
+| File | Content |
+| --- | --- |
+| `profile_report.md` | Raw-data profile (missing, distinct, max length, duplicates), order-value statistics, consistency summary |
+| `python_sql_consistency.csv` | Every SQL vs pandas check with both values and PASS/FAIL |
 
 ## Reason codes
 

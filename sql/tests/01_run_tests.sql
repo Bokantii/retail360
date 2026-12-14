@@ -157,6 +157,25 @@ VALUES
    (SELECT count(*) FROM information_schema.columns WHERE table_schema = 'analytics'
       AND column_name IN ('first_name', 'last_name', 'email', 'email_norm')), 0);
 
+-- ================================================================ 6. format and character-length checks
+-- Every accepted identifier has the expected shape and length (char_length counts characters).
+INSERT INTO audit.test_results (test_group, test_name, observed, expected)
+VALUES
+ ('format & length', 'every SKU is 9 characters (SKU-00001)',
+   (SELECT count(*) FROM staging.stg_products WHERE char_length(sku) <> 9 OR sku !~ '^SKU-\d{5}$'), 0),
+ ('format & length', 'every loyalty ID is 8 characters (L + 7 digits)',
+   (SELECT count(*) FROM staging.customer_identity_map
+    WHERE loyalty_id IS NOT NULL AND (char_length(loyalty_id) <> 8 OR loyalty_id !~ '^L\d{7}$')), 0),
+ ('format & length', 'every physical store code is 5 characters (TOR01)',
+   (SELECT count(*) FROM analytics.dim_store WHERE NOT is_online AND char_length(store_code) <> 5), 0),
+ ('format & length', 'every province code is 2 characters',
+   (SELECT count(*) FROM staging.customer_identity_map WHERE char_length(province) <> 2), 0),
+ ('format & length', 'every cleaned email has one @ and no spaces',
+   (SELECT count(*) FROM staging.customer_identity_map
+    WHERE email_norm !~ '^[^@\s]+@[^@\s]+\.[a-z]+$'), 0),
+ ('format & length', 'every web order ID is 9 characters (WO0001234)',
+   (SELECT count(*) FROM staging.web_orders_checked WHERE outcome = 'ACCEPTED' AND char_length(web_order_id) <> 9), 0);
+
 -- ================================================================ report and stop on failure
 SELECT test_group, status, count(*) AS tests FROM audit.test_results GROUP BY 1, 2 ORDER BY 1, 2;
 SELECT test_name, observed, expected FROM audit.test_results WHERE status = 'FAIL';

@@ -31,9 +31,12 @@ staging    typed, cleaned, deduplicated, validated                        sql/st
         ▼
 analytics  star schema: fact_sales, fact_returns + 5 dimensions          sql/analytics
         ▼
-tests      61 automated checks against the answer key; pipeline stops on failure   sql/tests
+tests      67 SQL tests against the answer key; pipeline stops on failure sql/tests
         ▼
 exports    CSVs + KPI reference numbers for Power BI                      sql/export
+        ▼
+python     raw-data profile, descriptive statistics, and 177 independent  python/profile_and_reconcile.py
+           pandas checks that SQL and Python agree to the cent
 ```
 
 ![Architecture](docs/diagrams/architecture.png)
@@ -52,9 +55,10 @@ createdb retail_customer360
 ./run_pipeline.sh
 ```
 
-The script generates the data, loads it, cleans it, builds the star schema, runs the tests and
-writes the Power BI files to `exports/`. It ends with
-`Pipeline complete: all tests passed.` It is safe to rerun: the same input always gives the same
+The script generates the data, loads it, cleans it, builds the star schema, runs the SQL tests,
+writes the Power BI files to `exports/`, then profiles the data and checks SQL against Python.
+It ends with `Pipeline complete: all tests passed (SQL and Python).` The data profile, descriptive
+statistics and consistency results are in `exports/profile_report.md`. It is safe to rerun: the same input always gives the same
 keys, counts and totals.
 
 Same seed + the library versions in `requirements.txt` = the same data. A different library version
@@ -99,6 +103,11 @@ The source systems before modeling (normalized, as the web and store systems exp
   cases stay separate and are flagged. The reporting model holds no names or emails.
 - **Quality:** nothing is silently fixed or dropped. Every raw row has exactly one outcome and
   reason, and the counts reconcile to the source files.
+- **SQL and Python agree:** pandas recalculates the cleaning counts, every KPI and the order-value
+  statistics independently; all 177 checks must match to the cent. The first run caught a real
+  one-cent rounding difference between the two languages (see `docs/decisions.md` §11).
+- **Business-friendly output:** `analytics.v_monthly_performance`, `v_store_performance` and
+  `v_client_segments` present the results with plain-English column names.
 
 ## Findings (synthetic data)
 
@@ -107,13 +116,15 @@ The source systems before modeling (normalized, as the web and store systems exp
 - **Clients who shop both online and in store spend about 1.9× more** and buy again within 90 days
   far more often (76% vs 43–50%). This is a correlation, not proof that channel drives spend.
 - **74% of revenue can be tied to an identified client;** 26% is guest checkout.
+- **Typical order: median $490, mean $686.** The mean is far above the median: a long tail of large
+  orders, as expected in luxury retail (full statistics in `exports/profile_report.md`).
 - **January net revenue drops sharply** partly because holiday purchases are refunded in January:
   refunds are dated when they happen.
 
 ## Repository
 
 ```
-python/          data generator
+python/          data generator; profiling + SQL/Python consistency check
 sql/raw|staging|analytics|tests|export|analysis    SQL by layer, run in file order
 docs/            decisions, defect spec, data dictionary, Power BI guide, study and demo guides
 docs/diagrams/   architecture, source ERD and star schema (SVG for GitHub, PNG for slides)
@@ -125,8 +136,3 @@ run_pipeline.sh  one command to rebuild everything
 Synthetic data reflects the generator's assumptions. Next steps with more time: dbt for modular
 SQL and documentation, incremental loads, SCD Type 2 for customer history, row-level security
 for store managers, and cost recovery on restocked returns.
-
-## How this was built
-
-Built with an AI assistant (Claude) and validated by me: every number is reconciled by automated
-tests, and Power BI figures are checked against independent SQL.

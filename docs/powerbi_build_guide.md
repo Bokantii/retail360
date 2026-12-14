@@ -114,7 +114,7 @@ local return date and attributed to the original sale."*
 - Bar: Net Revenue by dim_store[store_name]
 - Table: `quality_summary` (rows rejected or excluded, by file and reason)
 
-## 5. Reconcile against SQL (the part Aliyah will care about)
+## 5. Reconcile against SQL (the part Aaliyah will care about)
 
 Open `exports/kpi_reference.csv`. For each row, set the same filter in Power BI and compare:
 
